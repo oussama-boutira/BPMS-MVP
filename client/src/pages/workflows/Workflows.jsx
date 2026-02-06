@@ -24,17 +24,23 @@ export default function Workflows() {
 
   useEffect(() => {
     if (currentOrganization?.id) {
+      console.log("Loading workflows for org:", currentOrganization.id);
       loadWorkflows();
+    } else {
+      console.log("No organization selected yet, waiting...");
     }
   }, [currentOrganization?.id]);
 
   const loadWorkflows = async () => {
     setLoading(true);
     try {
+      console.log("Fetching workflows from API...");
       const res = await workflowAPI.getAll(currentOrganization.id);
+      console.log("Workflows API response:", res.data);
       setWorkflows(res.data.data || []);
     } catch (error) {
       console.error("Failed to load workflows:", error);
+      console.error("Error response:", error.response?.data);
     } finally {
       setLoading(false);
     }

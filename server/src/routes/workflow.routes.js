@@ -73,9 +73,7 @@ router.get(
 
       const workflows = await workflowService.getWorkflows(
         req.query.organization_id,
-        {
-          status: req.query.status,
-        },
+        req.query.status,
       );
       res.json({ success: true, data: workflows });
     } catch (error) {
